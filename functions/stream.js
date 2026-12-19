@@ -210,11 +210,6 @@ function parseRedisHash(arr) {
 
 exports.handler = async (event) => {
   try {
-    const cookie = getCookie(event, "session");
-    if (!cookie) return json(401, { error: "Not logged in" });
-    try { verifySession(cookie); }
-    catch { return json(401, { error: "Invalid session" }); }
-
     const id = (event.queryStringParameters?.id || "").trim();
     if (!id) return json(400, { error: "Missing id" });
 

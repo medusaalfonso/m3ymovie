@@ -2,15 +2,6 @@ const fs = require("fs");
 const path = require("path");
 
 exports.handler = async (event) => {
-  // Check authentication
-  const token = event.headers.cookie?.match(/session=([^;]+)/)?.[1];
-  if (!token) {
-    return { 
-      statusCode: 401, 
-      body: JSON.stringify({ error: 'Unauthorized' }) 
-    };
-  }
-
   const { id } = event.queryStringParameters || {};
   
   if (!id) {

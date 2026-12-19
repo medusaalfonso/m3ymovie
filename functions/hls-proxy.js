@@ -1,13 +1,4 @@
 exports.handler = async (event) => {
-  // Check authentication
-  const token = event.headers.cookie?.match(/session=([^;]+)/)?.[1];
-  if (!token) {
-    return { 
-      statusCode: 401, 
-      body: 'Unauthorized' 
-    };
-  }
-
   const { url } = event.queryStringParameters || {};
   
   if (!url) {
