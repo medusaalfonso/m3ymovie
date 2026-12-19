@@ -1,16 +1,6 @@
 const crypto = require('crypto');
 
 exports.handler = async (event, context) => {
-  // Only allow authenticated users
-  const token = event.headers.cookie?.match(/session=([^;]+)/)?.[1];
-  if (!token) {
-    return { 
-      statusCode: 401, 
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ error: 'Unauthorized' })
-    };
-  }
-
   // Only allow POST requests
   if (event.httpMethod !== 'POST') {
     return {

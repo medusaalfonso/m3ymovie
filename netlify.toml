@@ -5,3 +5,14 @@
 [functions]
   node_bundler = "esbuild"
   included_files = ["functions/data/**"]
+
+# The site is open to everyone: send the home page straight to the library
+[[redirects]]
+  from = "/"
+  to = "/browse.html"
+  status = 200
+
+[[redirects]]
+  from = "/index.html"
+  to = "/browse.html"
+  status = 301

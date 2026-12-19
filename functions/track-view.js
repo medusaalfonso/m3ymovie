@@ -1,10 +1,4 @@
 exports.handler = async (event) => {
-  // Check authentication
-  const token = event.headers.cookie?.match(/session=([^;]+)/)?.[1];
-  if (!token) {
-    return { statusCode: 401, body: 'Unauthorized' };
-  }
-
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: 'Method not allowed' };
   }
